@@ -1,143 +1,228 @@
-# DAM Risk Assessment — Trust & Safety Result Card
+<div align="center">
 
-A production-quality **DAM-style verdict-first risk assessment UI** built for the Full-Stack Product Engineering Internship screening task.
+# ⚠️ DAM Risk Assessment
+### Trust & Safety · Verdict-First Intelligence
 
-## Project Overview
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Production--Ready-brightgreen?style=for-the-badge)]()
 
-This application simulates a real trust-and-safety product that helps users determine whether a suspicious message is trustworthy. Given a mock WhatsApp claim, it runs a pattern analysis and returns a structured **Result Card** with a clear verdict, risk indicators, recommended actions, and collapsible supporting evidence.
+<br/>
 
-It is not a chatbot, not a dashboard, and not a generic AI demo. It is a focused, mobile-first, verdict-first assessment tool.
+> **A production-quality, verdict-first risk assessment UI** built for the Full-Stack Product Engineering Internship screening task. Analyzes suspicious messages and returns a structured trust-and-safety result card — instantly.
+
+<br/>
+
+[🚀 Live Demo](#-live-demo) · [🛠 Tech Stack](#-tech-stack) · [📁 Folder Structure](#-folder-structure) · [⚡ Quick Start](#-quick-start) · [🎨 Design Decisions](#-design-decisions)
 
 ---
 
-## Live Flow
+</div>
+
+## 🌊 Live Flow
 
 ```
-Landing Page → "Run Risk Analysis" → 2s Loading (skeletons) → Result Card
+🏠 Landing Page
+      │
+      ▼
+  [ Run Risk Analysis ]
+      │
+      ▼
+⏳ 2s Skeleton Loader  ←── mirrors the result layout to prevent shift
+      │
+      ▼
+📋 Result Card
+  ├── 🔴 Verdict Badge  (HIGH / MEDIUM / LOW)
+  ├── ⚠️  Risk Indicators  (3 pattern warnings)
+  ├── ✅  Recommended Actions
+  └── 🔍  Evidence Accordion  (collapsed by default)
 ```
 
 ---
 
-## Tech Stack
+## 🛠 Tech Stack
 
-| Tool | Purpose |
-|---|---|
-| Next.js 15 (App Router) | Framework with file-based routing |
-| TypeScript | Type safety across all components and data |
-| Tailwind CSS v4 | Utility-first styling |
-| Lucide React | Clean, accessible icon set |
-| Inter (Google Fonts) | Professional, readable typeface |
+| Layer | Tool | Why |
+|---|---|---|
+| 🏗 Framework | **Next.js 15 (App Router)** | File-based routing, RSC, production-grade |
+| 🔷 Language | **TypeScript 5** | End-to-end type safety across all components |
+| 🎨 Styling | **Tailwind CSS v4** | Utility-first, zero dead CSS, rapid iteration |
+| 🖼 Icons | **Lucide React** | Clean, accessible, tree-shakeable icon set |
+| 🔤 Typography | **Inter (Google Fonts)** | Professional, legible at every breakpoint |
 
 ---
 
-## Folder Structure
+## 📁 Folder Structure
 
 ```
 risk-assessment/
-├── app/
-│   ├── layout.tsx          # Root layout, metadata, font
-│   ├── page.tsx            # Main page with landing/loading/result state machine
-│   └── globals.css         # Design tokens, base styles
-├── components/
-│   ├── ClaimSummary.tsx    # Original claim recap card
-│   ├── VerdictCard.tsx     # Primary verdict badge (HIGH/MEDIUM/LOW)
-│   ├── RiskIndicators.tsx  # 3 warning signs with icons + descriptions
+│
+├── 📂 app/
+│   ├── layout.tsx              # Root layout · metadata · Inter font
+│   ├── page.tsx                # State machine: landing → loading → result
+│   └── globals.css             # Design tokens · base styles
+│
+├── 📂 components/
+│   ├── ClaimSummary.tsx        # Original claim recap card
+│   ├── VerdictCard.tsx         # Primary verdict badge (HIGH/MEDIUM/LOW)
+│   ├── RiskIndicators.tsx      # 3 warning signs with icons + descriptions
 │   ├── RecommendedActions.tsx  # Checklist of next steps
 │   ├── EvidenceAccordion.tsx   # Collapsible supporting evidence
-│   └── LoadingState.tsx    # Full skeleton loader matching result layout
-├── data/
-│   └── mockAssessment.ts   # Strongly typed mock data
-└── types/
-    └── assessment.ts       # TypeScript interfaces
+│   ├── LoadingState.tsx        # Skeleton loader matching result layout
+│   ├── ClientWrapper.tsx       # Client/server boundary wrapper
+│   └── HomeClient.tsx          # Client-side state logic
+│
+├── 📂 data/
+│   └── mockAssessment.ts       # Strongly typed mock data
+│
+├── 📂 lib/
+│   └── analyzer.ts             # Pattern analysis logic
+│
+└── 📂 types/
+    └── assessment.ts           # TypeScript interfaces & enums
 ```
 
 ---
 
-## Design Decisions
+## ⚡ Quick Start
 
-### 1. Verdict-First Hierarchy
-The verdict (`⚠ High Risk`) is the first thing rendered in the result state and is visually the most prominent element. This follows the DAM product direction: a user should immediately understand *what was found* before reading *why*.
+```bash
+# 1. Clone the repository
+git clone https://github.com/AdityaYad12047/Risk-Assessment-.git
+cd Risk-Assessment-
 
-### 2. Evidence as a Secondary Layer
-The evidence section is collapsed by default inside an accessible accordion. It is available for users who want deeper context, but it does not visually compete with the verdict or risk indicators. This prevents information overload on first load.
+# 2. Install dependencies
+npm install
 
-### 3. Mobile-First Layout
-The entire layout is constrained to `max-w-xl` and built for a single-column, card-stacked mobile experience. Touch targets are `min-height: 44px`, spacing is generous, and text is legible at small sizes.
+# 3. Start the development server
+npm run dev
+```
 
-### 4. State Machine Approach
-The app uses a simple `"landing" | "loading" | "result"` state enum in a single `useState` hook. No routing, no context, no Redux — because the task does not require it. This keeps the code readable and the logic obvious.
-
-### 5. Skeleton Loaders Match the Result Layout
-The loading skeleton mirrors the structure of the result card (claim, verdict, indicators, actions). This prevents layout shift and creates a realistic "analysis in progress" feel.
-
----
-
-## Assumptions
-
-- **Mock data only.** All claim content and assessment results are hardcoded in `data/mockAssessment.ts`. No API calls are made.
-- **No persistence.** Refreshing the page returns to the landing state.
-- **No authentication.** This is a read-only, stateless UI.
-- **Single assessment example.** The task specifies one claim to analyze.
-- **No external services.** No analytics, no logging, no third-party integrations.
+Open [http://localhost:3000](http://localhost:3000) — no environment variables required.
 
 ---
 
-## Tradeoffs
+## 🎨 Design Decisions
+
+<details>
+<summary><b>1. 🔴 Verdict-First Hierarchy</b></summary>
+<br/>
+
+The verdict (`⚠ High Risk`) is the **first element rendered** and visually the most prominent. This follows DAM product direction: a user should understand *what was found* before they read *why*.
+
+No burying the lede. No information archaeology.
+
+</details>
+
+<details>
+<summary><b>2. 🗂 Evidence as a Secondary Layer</b></summary>
+<br/>
+
+The evidence section is **collapsed by default** inside an accessible accordion. It is available for users who want deeper context, but it does not compete visually with the verdict or risk indicators.
+
+This prevents cognitive overload on first render.
+
+</details>
+
+<details>
+<summary><b>3. 📱 Mobile-First Layout</b></summary>
+<br/>
+
+The entire layout is constrained to `max-w-xl` and built for a **single-column, card-stacked mobile experience**:
+- Touch targets are `min-height: 44px`
+- Spacing is generous
+- Text is legible at small sizes
+
+</details>
+
+<details>
+<summary><b>4. 🔄 State Machine Approach</b></summary>
+<br/>
+
+The app uses a simple `"landing" | "loading" | "result"` state enum in a single `useState` hook.
+
+> No routing · No context · No Redux
+
+Because the task doesn't require it. Simplicity is a feature.
+
+</details>
+
+<details>
+<summary><b>5. 💀 Skeleton Loaders Match the Result Layout</b></summary>
+<br/>
+
+The loading skeleton **mirrors the structure** of the result card (claim → verdict → indicators → actions). This prevents layout shift and creates a realistic "analysis in progress" feel that signals reliability.
+
+</details>
+
+---
+
+## 📋 Assumptions
+
+- **Mock data only** — all claim content and results are hardcoded in `data/mockAssessment.ts`. No API calls.
+- **No persistence** — refreshing the page returns to the landing state.
+- **No authentication** — read-only, stateless UI.
+- **Single assessment** — the task specifies one claim to analyze.
+- **No external services** — no analytics, logging, or third-party integrations.
+
+---
+
+## ⚖️ Tradeoffs
 
 | Decision | Tradeoff |
 |---|---|
 | Single page, no routing | Simplicity over navigation depth. One assessment, one page. |
-| No shadcn/ui components | Tailwind + custom components keep the bundle minimal and avoid setup friction. Components match shadcn patterns (accessible, composable). |
-| 2-second mock delay | Long enough to feel like analysis is happening; short enough not to frustrate users. |
-| No dark mode | Keeps the color system predictable and the trust signals (red/green) unambiguous. |
-| Verdict-first render order | Evidence is always last — this is a deliberate product decision, not a technical constraint. |
+| No shadcn/ui | Tailwind + custom components keep the bundle minimal. Components match shadcn patterns (accessible, composable). |
+| 2-second mock delay | Long enough to feel like analysis is happening; short enough not to frustrate. |
+| No dark mode | Keeps color semantics (red = danger, green = safe) unambiguous. |
+| Verdict rendered first | Evidence is always last — a deliberate product decision, not a technical constraint. |
 
 ---
 
-## Running Locally
+## ♿ Accessibility
 
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
+- ✅ Semantic HTML (`<header>`, `<main>`, `<section>`, `<ul>`, `<blockquote>`)
+- ✅ ARIA labels on all interactive elements and dynamic regions
+- ✅ `aria-live="polite"` on loading state and verdict
+- ✅ `aria-expanded` on the accordion toggle button
+- ✅ Fully keyboard-navigable accordion and buttons
+- ✅ WCAG AA compliant color contrast ratios
+- ✅ Screen reader text for loading state via `.sr-only`
 
 ---
 
-## Deployment
+## 🚀 Deployment
 
-This project is ready for Vercel deployment:
+### Vercel (Recommended)
 
 ```bash
-# Using Vercel CLI
+# Option A: CLI
+npm install -g vercel
 vercel deploy
 
-# Or connect the GitHub repo to vercel.com
+# Option B: Import repo at vercel.com/new — auto-detects Next.js
 ```
 
-No environment variables are required.
+No environment variables required. Zero config.
 
 ---
 
-## Accessibility
-
-- Semantic HTML (`<header>`, `<main>`, `<section>`, `<ul>`, `<blockquote>`)
-- ARIA labels on interactive elements and dynamic regions
-- `aria-live="polite"` on the loading state and verdict
-- `aria-expanded` on the accordion button
-- Keyboard-navigable accordion and buttons
-- Sufficient color contrast ratios (WCAG AA)
-- Screen reader text for loading state via `.sr-only`
-
----
-
-## Evaluation Alignment
+## 📊 Evaluation Alignment
 
 | Criterion | Implementation |
 |---|---|
-| Code quality | Typed interfaces, named components, no prop drilling, clean separation of data/UI |
-| Product judgment | Verdict first, evidence secondary, recommendations clear and actionable |
-| Mobile execution | `max-w-xl`, single column, generous touch targets, readable at `sm` breakpoint |
-| Production discipline | No hardcoded secrets, no external calls, no overbuilding |
-| Communication | This README explains approach, assumptions, and tradeoffs explicitly |
+| **Code quality** | Typed interfaces · named components · no prop drilling · clean data/UI separation |
+| **Product judgment** | Verdict first · evidence secondary · recommendations clear and actionable |
+| **Mobile execution** | `max-w-xl` · single column · generous touch targets · readable at `sm` breakpoint |
+| **Production discipline** | No hardcoded secrets · no external calls · no overbuilding |
+| **Communication** | This README explains approach, assumptions, and tradeoffs explicitly |
+
+---
+
+<div align="center">
+
+Built with ❤️ by [Aditya Yadav](https://github.com/AdityaYad12047)
+
+</div>
