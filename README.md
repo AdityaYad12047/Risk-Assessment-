@@ -8,6 +8,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Production--Ready-brightgreen?style=for-the-badge)]()
+[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)](https://risk-assessment-three.vercel.app/)
 
 <br/>
 
@@ -15,7 +16,13 @@
 
 <br/>
 
-[🚀 Live Demo](#-live-demo) · [🛠 Tech Stack](#-tech-stack) · [📁 Folder Structure](#-folder-structure) · [⚡ Quick Start](#-quick-start) · [🎨 Design Decisions](#-design-decisions)
+[🚀 Live Demo](https://risk-assessment-three.vercel.app/) · [🛠 Tech Stack](#-tech-stack) · [📁 Folder Structure](#-folder-structure) · [⚡ Quick Start](#-quick-start) · [🎨 Design Decisions](#-design-decisions)
+
+<br/>
+
+### 🌐 [→ View Live Demo](https://risk-assessment-three.vercel.app/)
+
+> Deployed on Vercel · No login required · Instant access
 
 ---
 
